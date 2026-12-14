@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayRack | Global Payroll</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f8;color:#142b49;font-family:Arial,sans-serif}
+header{background:#10254a;color:white;padding:22px}
+.logo{font-size:32px;font-weight:bold}
+.logo span{color:#29c9bb}
+small{letter-spacing:1.5px}
+nav{background:#19365b;padding:14px;display:flex;gap:20px;overflow:auto;color:white}
+main{max-width:1200px;margin:auto;padding:20px}
+.hero{background:linear-gradient(120deg,#10254a,#087f85);color:white;padding:28px;border-radius:16px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:20px 0}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 4px 16px #10254a0c}
+.card h2{color:#087f85;margin:8px 0}
+.module{background:white;border:1px solid #dce5ed;padding:20px;border-radius:12px;text-align:left;color:#142b49;font-size:15px;cursor:pointer}
+.module b{display:block;margin-bottom:10px}
+.module span{color:#64748b;font-size:12px}
+select,input{width:100%;padding:14px;border:1px solid #ccd6e0;border-radius:8px;margin:8px 0 16px;font-size:16px}
+button.action{background:#087f85;color:white;border:0;padding:15px;border-radius:8px;width:100%;font-weight:bold}
+#panel{background:white;padding:22px;border-radius:12px;margin-top:20px}
+footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+.notice{background:#fff4db;padding:12px;border-radius:8px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Pay<span>Rack</span></div>
+<small>GLOBAL PAYROLL INTELLIGENCE</small>
+</header>
+
+<nav>
+<span>Dashboard</span>
+<span>Payroll</span>
+<span>Compliance</span>
+<span>Analytics</span>
+</nav>
+
+<main>
+<div class="hero">
+<small>GLOBAL PAYROLL COMMAND CENTER</small>
+<h1>One Engine.<br>Every Country.</h1>
+<p>Intelligent payroll beyond borders.</p>
+</div>
+
+<div class="grid">
+<div class="card">Target countries<h2>195</h2>Global roadmap</div>
+<div class="card">Initial markets<h2>02</h2>Mexico & India</div>
+<div class="card">Payroll modules<h2>12</h2>Planned capabilities</div>
+<div class="card">System status<h2>V1.0</h2>Development preview</div>
+</div>
+
+<h2>Country Selection</h2>
+<select id="country">
+<option value="Mexico">Mexico</option>
+<option value="India">India</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Poland</option>
+<option>Jamaica</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>United Arab Emirates</option>
+<option>Saudi Arabia</option>
+<option>Singapore</option>
+<option>Germany</option>
+</select>
+
+<h2>Payroll Workspace</h2>
+
+<div class="grid" id="modules"></div>
+
+<div id="panel">
+<h2>Welcome to PayRack</h2>
+<p>Select a payroll module to begin.</p>
+<div class="notice">Development prototype. Statutory calculations are not yet validated.</div>
+</div>
+</main>
+
+<footer>
+PayRack © 2026<br>
+Global Payroll Intelligence
+</footer>
+
+<script>
+const modules=[
+["Gross to Net","Salary calculation"],
+["Net to Gross","Reverse calculation"],
+["Employee Management","Workforce records"],
+["Payroll Processing","Payroll execution"],
+["Country Legislation","Statutory rules"],
+["Compliance Calendar","Filing deadlines"],
+["Payroll Audit","Exception management"],
+["Payslip Generator","Salary statements"],
+["Tax Intelligence","Taxation rules"],
+["Social Security","Statutory contributions"],
+["AI Payroll Assistant","Payroll intelligence"],
+["Reports & Analytics","Global reporting"]
+];
+
+modules.forEach((m,i)=>{
+const b=document.createElement("button");
+b.className="module";
+b.innerHTML="<b>"+m[0]+"</b><span>"+m[1]+"</span>";
+b.onclick=()=>openModule(i);
+document.getElementById("modules").appendChild(b);
+});
+
+function openModule(i){
+const country=document.getElementById("country").value;
+const panel=document.getElementById("panel");
+panel.innerHTML="<h2>"+modules[i][0]+"</h2><p>Country: "+country+"</p>";
+
+if(i===0){
+panel.innerHTML+=`
+<label>Gross salary</label>
+<input type="number" id="gross" min="0" placeholder="Enter gross salary">
+<label>Total deductions (manual input)</label>
+<input type="number" id="deductions" min="0" placeholder="Enter deductions">
+<button class="action" onclick="calculate()">Calculate</button>
+<h2 id="result"></h2>
+<div class="notice">Manual simulation only. No statutory tax calculations applied.</div>`;
+}else{
+panel.innerHTML+="<div class='notice'>This module is planned for a future development release.</div>";
+}
+panel.scrollIntoView({behavior:"smooth"});
+}
+
+function calculate(){
+const g=document.getElementById("gross");
+const d=document.getElementById("deductions");
+const gross=Number(g.value);
+const deductions=Number(d.value);
+const result=document.getElementById("result");
+if(!g.value||!d.value||gross<0||deductions<0||deductions>gross){
+result.textContent="Enter valid salary and deductions.";
+return;
+}
+result.textContent="Net salary: "+(gross-deductions).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+</script>
+</body>
+</html>
