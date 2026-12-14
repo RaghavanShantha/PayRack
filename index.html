@@ -143,6 +143,80 @@ return;
 }
 result.textContent="Net salary: "+(gross-deductions).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 }
-</script>
+
+const mxISR2026 = [
+[0.01,0,1.92],
+[844.60,16.22,6.40],
+[7168.52,420.95,10.88],
+[12598.03,1011.68,16],
+[14644.65,1339.14,17.92],
+[17533.65,1856.84,21.36],
+[35362.84,5665.16,23.52],
+[55736.69,10457.09,30],
+[106410.51,25659.23,32],
+[141880.67,37009.69,34],
+[425642,133488.54,35]
+];
+
+function mexicoISR(salary){
+if(salary===0)return 0;
+const row=mxISR2026.slice().reverse()
+.find(r=>salary>=r[0]);
+return Math.round((row[1]+
+(salary-row[0])*row[2]/100)*100)/100;
+}
+
+const originalModule=openModule;
+
+openModule=function(i){
+originalModule(i);
+if(i!==0)return;
+if(document.getElementById("country").value!=="Mexico")return;
+
+document.getElementById("panel").innerHTML=`
+<h2>Mexico Payroll 2026</h2>
+<p>Monthly ISR Calculator</p>
+<label>Monthly taxable salary (MXN)</label>
+<input type="number" id="mxGross" min="0" step="0.01">
+<button class="action" onclick="calculateMexico()">Calculate ISR</button>
+<div id="mxResult"></div>
+<div class="notice">
+2026 monthly ISR simulation only.
+Excludes employment subsidy, IMSS,
+INFONAVIT and other deductions.
+Not approved for production payroll.
+</div>
+`;
+};
+
+function calculateMexico(){
+const input=document.getElementById("mxGross");
+const gross=Number(input.value);
+const result=document.getElementById("mxResult");
+
+if(!input.value||!Number.isFinite(gross)||
+gross<0||(gross>0&&gross<0.01)){
+result.textContent="Enter a valid salary.";
+return;
+}
+
+const tax=mexicoISR(gross);
+const fmt=n=>n.toLocaleString("es-MX",{
+style:"currency",currency:"MXN"});
+
+result.innerHTML=`
+<h3>Payroll Breakdown</h3>
+<p>Taxable salary: ${fmt(gross)}</p>
+<p>ISR before subsidy: ${fmt(tax)}</p>
+<h2>After ISR: ${fmt(gross-tax)}</h2>
+<p>Other deductions not included.</p>
+`;
+}
+
+document.getElementById("country")
+.addEventListener("change",()=>{
+document.getElementById("panel").textContent=
+"Select a payroll module for this country.";
+});</script>
 </body>
 </html>
